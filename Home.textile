@@ -30,3 +30,90 @@ Faster to read than non clustered as data is physically stored in index order.
 # *Non­clustered Index*
 Can be used many times per table.
 Quicker for insert and update operations than a clustered index.
+
+*Question 7 : In which language MySQL has been written?*
+*Answer :* MySQL is written in C and C++, and its SQL parser is written in yacc.
+
+*Question 8 : What are the different tables present in MySQL?*
+*Answer :* There are many tables that remain present by default. But, MyISAM is the default database engine used in MySQL. There are five types of tables that are present:
+
+# MyISAM
+# Heap
+# Merge
+# INNO DB
+# ISAM
+
+*Question 9 : What is the difference between CHAR and VARCHAR?*
+*Answer :* A list of differences between CHAR and VARCHAR:
+
+CHAR is variable-length whereas VARCHAR is of fixed length.
+CHAR and VARCHAR types are different in storage and retrieval.
+CHAR column length is fixed to the length that is declared while creating a table. The length value ranges from 1 and 255.
+When CHAR values are stored when they are right-padded using spaces to a specific length. Trailing spaces are removed when CHAR values are retrieved.
+CHAR uses static memory allocation whereas VARCHAR uses dynamic memory allocation.
+CHAR is 50% faster than VARCHAR.
+
+*Question 10 : What is the difference between TRUNCATE and DELETE in MySQL?*
+*Answer :* TRUNCATE is a DDL command, DELETE is a DML command.
+
+It is not possible to use Where command with TRUNCATE but you can use it with DELETE command.
+
+TRUNCATE cannot be used with indexed views whereas DELETE can be used with indexed views.
+
+The DELETE command is used to delete data from a table. It only deletes the rows of data from the table while, truncate is very dangerous command and should be used carefully because it deletes every row permanently from a table.
+*Question 11 : What is a trigger in MySQL?
+*Answer :* A trigger is a set of codes that executes in response to some events.
+
+*Question 12 : How many Triggers are possible in MySQL?*
+*Answer :* There are only six Triggers allowed to use in MySQL database.
+
+# Before Insert
+# After Insert
+# Before Update
+# After Update
+# Before Delete
+# After Delete
+
+*Question 13 : What is heap table?
+*Answer :* Tables that are present in memory is known as HEAP tables. When you create a heap table in MySQL, you should need to specify the TYPE as HEAP. These tables are commonly known as memory tables. They are used for high-speed storage on a temporary basis. They do not allow BLOB or TEXT fields.
+
+*Question 14 : What is BLOB and TEXT in MySQL?*
+*Answer :* BLOB is an acronym stands for a large binary object. It is used to hold a variable amount of data.
+
+*BLOB* are four types
+
+TINYBLOB
+BLOB
+MEDIUMBLOB
+LONGBLOB
+The differences among all these are the maximum length of values they can hold.
+
+*TEXT* is a case-insensitive BLOB. TEXT values are non-binary strings (character string). They have a character set, and values are stored, and compared based on the collation of the character set.
+
+There are four types of TEXT.
+
+TINYTEXT
+TEXT
+MEDIUMTEXT
+LONGTEXT
+
+*Question 15 : What is the difference between heap table and temporary table?*
+*Answer :* 
+
+**Heap tables:**
+
+Heap tables are found in memory. They are used for high-speed storage on a temporary basis. They do not allow BLOB or TEXT fields.
+
+Heap tables do not support AUTO_INCREMENT.
+
+Indexes should be NOT NULL.
+
+**Temporary tables:**
+
+The temporary tables are used to keep the transient data. Sometimes it is beneficial in cases to hold temporary data. The Temporary table is deleted after the current client session terminates.
+
+Main differences:
+
+The heap tables are shared among clients while temporary tables are not shared.
+
+Heap tables are just another storage engine, while for temporary tables you need a special privilege (create temporary table).
