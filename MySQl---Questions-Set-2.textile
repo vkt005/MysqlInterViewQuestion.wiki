@@ -1,0 +1,13 @@
+*Question 1 : How many TRIGGERS are possible in MySql?*
+*Answer :* There are only six triggers are allowed to use in MySQL database and they are.
+
+Before Insert
+After Insert
+Before Update
+After Update
+Before Delete
+After Delete
+
+10. What is Heap table?
+Answer : Tables that are present in the memory are called as HEAP tables. These tables are commonly known as memory tables. These memory tables never have values with data type like “BLOB” or “TEXT”. They use indexes which make them faster.
+That’s all for now on MySQL questions, I will be coming up with another set of questions soon. Don’t forget to provide your valuable feedback in comment section.
