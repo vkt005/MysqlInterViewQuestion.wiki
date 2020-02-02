@@ -1,0 +1,32 @@
+*Question 1 : How many TRIGGERS are possible in MySql?*
+*Answer :* There are only six triggers are allowed to use in MySQL database and they are.
+
+# Before Insert
+# After Insert
+# Before Update
+# After Update
+# Before Delete
+# After Delete
+
+*Question 2 : What is Heap table?*
+*Answer :* Tables that are present in the memory are called as HEAP tables. These tables are commonly known as memory tables. These memory tables never have values with data type like “BLOB” or “TEXT”. They use indexes which make them faster.
+That’s all for now on MySQL questions, I will be coming up with another set of questions soon. Don’t forget to provide your valuable feedback in comment section.
+
+*Question 3 : What is the difference between Primary Key and Unique Key?*
+*Answer :* Both Primary and Unique Key is implemented for Uniqueness of the column. Primary Key creates a clustered index of column where as an Unique creates unclustered index of column. Moreover, Primary Key doesn’t allow NULL value, however Unique Key does allows one NULL value.
+
+*Question 4- How to store picture file in the database. What Object type is used?*
+*Answer :* Storing Pictures in a database is a bad idea. To store picture in a database Object Type ‘Blob’ is recommended.
+
+*Question 5- What is Data Warehousing?*
+*Answer :* A Data Warehousing generally refereed as Enterprise Data Warehousing is a central Data repository, created using different Data Sources.
+
+*Question 6- What are indexes in a Database. What are the types of indexes??**
+*Answer :* Indexes are the quick references for fast data retrieval of data from a database. There are two different kinds of indexes.
+
+# *Clustered Index*
+Only one per table.
+Faster to read than non clustered as data is physically stored in index order.
+# *Non­clustered Index*
+Can be used many times per table.
+Quicker for insert and update operations than a clustered index.
