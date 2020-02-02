@@ -1,13 +1,91 @@
-*Question 1 : How many TRIGGERS are possible in MySql?*
-*Answer :* There are only six triggers are allowed to use in MySQL database and they are.
+*Question 1 : What is the difference between FLOAT and DOUBLE?*
+*Answer :* FLOAT stores floating point numbers with accuracy up to 8 places and allocates 4 bytes, on the other hand DOUBLE stores floating point numbers with accuracy up to 18 places and allocates 8 bytes.
 
-Before Insert
-After Insert
-Before Update
-After Update
-Before Delete
-After Delete
+*Question 2 : What is the difference between CHAR and VARCHAR?*
+*Answer :* CHAR and VARCHAR are differ in storage and retrieval.
+CHAR column length is fixed while VARCHAR length is variable.
+The maximum no. of character CHAR data type can hold is 255 character while VARCHAR can hold up to 4000 character.
+CHAR is 50% faster than VARCHAR.
+CHAR uses static memory allocation while VARCHAR uses dynamic memory allocation.
 
-10. What is Heap table?
-Answer : Tables that are present in the memory are called as HEAP tables. These tables are commonly known as memory tables. These memory tables never have values with data type like “BLOB” or “TEXT”. They use indexes which make them faster.
-That’s all for now on MySQL questions, I will be coming up with another set of questions soon. Don’t forget to provide your valuable feedback in comment section.
+*Question 3 : What is the difference between MySQL_connect and MySQL_pconnect?*
+*Answer :* Mysql_connect:
+
+It opens a new connection to the database.
+Every time you need to open and close database connection, depending on the request.
+Opens page whenever it is loaded.
+Mysql_pconnect:
+
+In Mysql_pconnect, "p" stands for persistent connection so it opens the persistent connection.
+The database connection cannot be closed.
+It is more useful if your site has more traffic because there is no need to open and close connection frequently and every time when page is loaded.
+
+*Question 4 : How to get the current date in MySQL?
+To get current date, use the following syntax:
+
+SELECT CURRENT_DATE();  
+
+
+*Question 5 : What is the difference between Unix timestamps and MySQL timestamps?
+*Answer :* Actually both Unix timestamp and MySQL timestamp are stored as 32-bit integers but MySQL timestamp is represented in readable format of YYYY-MM-DD HH:MM:SS format.
+
+
+*Question 6 : What is the difference between NOW() and CURRENT_DATE()?
+*Answer :* NOW() command is used to show current year, month, date with hours, minutes and seconds while CURRENT_DATE() shows the current year with month and date only.
+
+
+*Question 7 : What are the differences between MySQL_fetch_array(), MySQL_fetch_object(), MySQL_fetch_row()?
+*Answer :* Mysql_fetch_object is used to retrieve the result from the database as objects while mysql_fetch_array returns result as an array. This will allow access to the data by the field names.
+
+For example:
+
+Using *_mysql_fetch_object_* field can be accessed as $result->name.
+
+Using *_mysql_fetch_array_* field can be accessed as $result->[name].
+
+Using mysql_fetch_row($result) where $result is the result resource returned from a successful query executed using the mysql_query() function.
+Example:
+<pre><code>
+$result = mysql_query("SELECT id, name FROM clients");
+
+//using mysql_fetch_array()
+while ($row = mysql_fetch_array($result, MYSQL_NUM)) {
+    printf("ID: %s  Name: %s", $row[0], $row[1]); 
+}
+
+//using mysql_fetch_object()
+while ($row = mysql_fetch_object($result)) {
+    printf("ID: %s  Name: %s", $row->id, $row->name);
+}
+ </code></pre>
+
+*Question 8 : What is the difference between primary key and candidate key?*
+*Answer :* To identify each row of a table, a primary key is used. For a table, there exists only one primary key.
+
+A candidate key is a column or a set of columns which can be used to uniquely identify any record in the database without having to reference any other data.
+
+*Question 9 : What is the usage of regular expressions in MySQL?*
+*Answer :* In MySQL, regular expressions are used in queries for searching a pattern in a string.
+
+* Matches 0 more instances of the string preceding it.
++ matches one more instances of the string preceding it.
+? Matches 0 or 1 instances of the string preceding it.
+. Matches a single character.
+[abc] matches a or b or z
+| separates strings
+^ anchors the match from the start.
+"." Can be used to match any single character. "|" can be used to match either of the two strings
+REGEXP can be used to match the input characters with the database.
+Example:
+
+The following statement retrieves all rows where column employee_name contains the text 1000 (example salary):
+<pre><code>Select employee_name    
+From employee    
+Where employee_name REGEXP '1000'    
+Order by employee_name </code></pre>
+   
+*Question 10 : What is InnoDB?*
+*Answer :* InnoDB is a storage database for SQL. The ACID-transactions are also provided in addition InnoDB also includes support for the foreign key. Initially owned by InnobaseOY now belongs to Oracle Corporation after it acquired the latter since 2005.
+
+*Question 11 : What is ISAM?*
+*Answer :* It is a system for file management developed by IBM which allows records to access sequentially or even randomly.
