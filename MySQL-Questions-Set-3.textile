@@ -71,12 +71,11 @@ It is used by the database search engine to find out the records faster. One or 
 Example:
 
 username and email fields are set as the index in the following create table statement.
-<pre><code>CREATE TABLE users(
+```mysqlCREATE TABLE users(
   username VARCHAR(50) PRIMARY KEY,
   email VARCHAR(50) NOT NULL,
   password VARCHAR(50) NOT NULL,
- INDEX (username, email));</code></pre>
-
+ INDEX (username, email));```
 The following command will show the index key information of the ‘users' table.
 
 SHOW INDEXES FROM users;
