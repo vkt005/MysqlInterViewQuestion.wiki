@@ -1,0 +1,117 @@
+*Question 1 : How many TRIGGERS are possible in MySql?*
+*Answer :* There are only six triggers are allowed to use in MySQL database and they are.
+
+Before Insert
+After Insert
+Before Update
+After Update
+Before Delete
+After Delete
+
+*Question 2 : What is Heap table?*
+*Answer :* Tables that are present in the memory are called as HEAP tables. These tables are commonly known as memory tables. These memory tables never have values with data type like “BLOB” or “TEXT”. They use indexes which make them faster.
+That’s all for now on MySQL questions, I will be coming up with another set of questions soon. Don’t forget to provide your valuable feedback in comment section.
+
+*Question 3 : How many columns can you create for an index?*
+*Answer :*  You can create maximum of 16 indexed columns for a standard table.
+
+*Question 4: What is save point in MySQL?*
+*Answer :* A defined point in any transaction is known as savepoint.
+
+SAVEPOINT is a statement in MySQL which is used to set a named transaction save point with a name of identifier.
+
+*Question 5 : What does "i_am_a_dummy flag" do in MySQL?*
+*Answer :* The "i_am_a_dummy flag" enables MySQL engine to refuse any UPDATE or DELETE statement to execute if the WHERE clause is not present. Hence it can save the programmer from deleting the entire table my mistake if he does not use WHERE clause.
+
+*Question 6 : How to change a password for an existing user via Mysqladmin?*
+*Answer :* Mysqladmin -u root -p password "newpassword".
+
+*Question 7 : How is MyISAM table stored?*
+*Answer :* MyISAM table is stored on disk in three formats.
+
+'.frm' file : storing the table definition
+'.MYD' (MYData): data file
+'.MYI' (MYIndex): index file
+
+*Question 8 : How can we run batch mode in MySQL?*
+To perform batch mode in MySQL we use the following command:\
+mysql;
+mysql mysql.out;
+
+*Question 9 : What are federated tables?*
+*Answer :*  Federated tables are tables which points to the tables located on other databases on some other server.
+*Question 10: What Is DDL, DML, And DCL?*
+*Answer :*  Majorly SQL commands can be divided into three categories i.e. DDL, DML & DCL. Data Definition Language (DDL) deals with all the database schemas, and it defines how the data should reside in the database. Commands like CreateTABLE and ALTER TABLE are part of DDL.
+Data Manipulative Language (DML) deals with operations and manipulations on the data the commands in DML are Insert, Select etc.
+Data Control Languages (DCL) are related to the Grant and permissions. In short, the authorization to access any part of database is defined by these.
+
+*Question 11 : What is the function of myisamchk?*
+*Answer :*  myisamchk is a useful database utility tool that is used to get information about MyISAM database tables.
+
+It is also used for checking, debugging, repairing and optimizing database tables. It is better to use this command when the server is down or when the required tables are not in use by the server.
+
+Syntax:
+
+myisamchk [OPTION] table_name…
+The available options of this tool can be retrieved by using the following command.
+myisamchk –help
+
+To check or repair all MyISAM tables, the following command will be required for executing from the database directory location.
+
+myisamchk *.MYI
+
+*Question 11 : What is an index? How can an index be declared in MySQL?*
+
+Answer:
+
+An index is a data structure of a MySQL table that is used to speed up the queries.
+
+It is used by the database search engine to find out the records faster. One or more fields of a table can be used as an index key. Index key can be assigned at the time of table declaration or can be assigned after creating the table.
+
+Example:
+
+username and email fields are set as the index in the following create table statement.
+<pre><code>CREATE TABLE users(
+  username VARCHAR(50) PRIMARY KEY,
+  email VARCHAR(50) NOT NULL,
+  password VARCHAR(50) NOT NULL,
+ INDEX (username, email));</code></pre>
+
+The following command will show the index key information of the ‘users' table.
+
+SHOW INDEXES FROM users;
+*Question 12 : What would be output of following Insert Query*
+```mysql
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (
+  id INT UNSIGNED UNIQUE AUTO_INCREMENT PRIMARY KEY,
+  a SET( 'Pablo', 'Henri', 'Jackson' )
+);
+INSERT INTO test ( a ) VALUES ( 'Pablo' );
+INSERT INTO test ( a ) VALUES ( 'Henri' );
+INSERT INTO test ( a ) VALUES ( 'Jackson' );
+INSERT INTO test ( a ) VALUES ( 'Pablo,Jackson,Henri,Henri,Henri' );
+INSERT INTO test ( a ) VALUES ( 1 );
+INSERT INTO test ( a ) VALUES ( 2 );
+INSERT INTO test ( a ) VALUES ( 3 );
+INSERT INTO test ( a ) VALUES ( 4 );
+INSERT INTO test ( a ) VALUES ( 5 );
+INSERT INTO test ( a ) VALUES ( 6 );
+INSERT INTO test ( a ) VALUES ( 7 );
+```
+*Answer :*  
+1 Pablo
+2 Henri
+3 Jackson
+4 Pablo,Henri,Jackson   // Set Remove duplicate value
+5 Pablo                 
+6 Henri                 
+7 Pablo,Henri
+8 Jackson
+9 Pablo,Jackson    // When you insert 5 so its binary representation 1+4 so value at 1 = pablo 4 = jackson 
+10 Henri,Jackson  // When you insert 6 so its binary representation 2+4 so value at 2 = Henri 4 = jackson
+11 Pablo,Henri,Jackson // When you insert 7 so its binary representation 1+2+4 so value at 1= pablo, 2 = Henri 4 = jackson
+EXPLANATION -  In set data are stored in binary format So above data is stored at 1 ,2,4 location 
+
+
+
