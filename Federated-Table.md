@@ -9,6 +9,8 @@ A Federated Table is a table which points to a table in another MySQL database i
 
 > Use Case : We have two database server Server1 (dbserver1.com) and Database Server2 (dbserver2.com) both database servers is having their own tables. Now I want sales table record which is on dbserver2.com to be available on dbserver1.com Note - only sales table. 
 
+![event](./resources/Screenshot 2020-02-04 11.59.42.png)
+
 
 STEP 1 -  First Check for Federated Storage Engine. By default Federated Storage Engine will not enabled on the mysql
 
